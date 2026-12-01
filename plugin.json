@@ -1,0 +1,49 @@
+{
+  "id": "kalimba_highway",
+  "name": "Kalimba Highway",
+  "version": "0.1.0",
+  "type": "visualization",
+  "private": false,
+  "script": "screen.js",
+  "scriptType": "module",
+  "minHost": "0.2.3",
+  "category": "practice",
+  "description": "A 3D-look note highway for kalimbas (21 tines, F3-E6). Falling notes land on a rendered kalimba tine bar in the authentic alternating left/right layout.",
+  "standards": [
+    "plugin-runtime-idempotent.v1"
+  ],
+  "capabilities": {
+    "visualization": {
+      "roles": [
+        "provider"
+      ],
+      "operations": [
+        "render"
+      ],
+      "mode": "active",
+      "compatibility": "none",
+      "ownership": "multi-provider",
+      "safety": "safe",
+      "version": 1,
+      "description": "Renders a kalimba-specific note highway (F3-E6, 21 tines) in the authentic alternating physical layout."
+    },
+    "midi-input": {
+      "roles": [
+        "requester"
+      ],
+      "requests": [
+        "discover",
+        "list-sources",
+        "select-source",
+        "open-source",
+        "close-source"
+      ],
+      "mode": "active",
+      "compatibility": "degrade-noop",
+      "ownership": "requester-only",
+      "safety": "sensitive",
+      "version": 1,
+      "description": "Reads MIDI kalimba/keyboard input to light tines and score hits. Absent domain -> no MIDI, fail-soft."
+    }
+  }
+}
